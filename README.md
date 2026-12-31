@@ -46,7 +46,7 @@ The checked-in [baseline evidence](docs/baseline-report.json) records 48 experim
 ## Roadmap and release gates
 
 1. **M0 (this milestone):** prove the harness can distinguish duplicate effects, uncertain completion and genuine success. Local and network fixtures, machine-readable report, deliberate negative controls.
-2. **M1:** independently inspect AgentSwarm's current source and open PRs, pin a version, build it, and map its public MCP contract to a versioned adapter. Compare existing conformance tests before adding any new cases. Validate against fake provider processes, not a paid AI service. See [integration notes](docs/upstream.md).
+2. **M1 (first adapter):** pin and build public AgentSwarm, run its existing tests, and probe its public MCP contract using only a fake local OpenCode HTTP/SSE provider. See [the reproducible probe](docs/agentswarm-probe.md) and [measured evidence](docs/evidence/agentswarm-public-main.json). This does not test a real AI model or claim to cover the entire runtime.
 3. **M2:** multi-process race scheduling, restart/lease/cancellation boundaries, stable task identity; encode externally observable invariants. Add deterministic failure replay, trace export, and documented coverage. Compare known alternatives before expanding.
 4. **M3:** independent cross-platform verification, contribution/security policy, license review, and reproducible release artifacts. A tagged release will follow review. Any upstream PR should be small, supported by a failing-before/passing-after test, and scoped to the maintainer's design.
 
