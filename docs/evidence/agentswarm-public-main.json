@@ -1,0 +1,115 @@
+{
+  "schema": "faultline.agentswarm-probe/v1",
+  "scope": "AgentSwarm binary + synthetic loopback OpenCode provider; no model execution",
+  "source_revision_declared": "7d393fd54e93f587cb8fa5bb84b89a8997b142fa",
+  "binary_sha256": "e8c752aed99d72b2c48d952a4015d453701ceecfb11b5fb88369a3e8315a1dfb",
+  "results": [
+    {
+      "scenario": "complete",
+      "prompts_observed": 1,
+      "provider_events": [
+        "message.updated",
+        "message.part.updated",
+        "session.idle"
+      ],
+      "outcome": "acknowledged",
+      "reported_complete": true,
+      "observed_terminal": true,
+      "structured_completed": true,
+      "assistant_text_present": true,
+      "assistant_text": "synthetic response fragment",
+      "human_summary": "OpenCode delegate `worker` completed with 27 assistant char(s). Session: ses_worker. Use opencode.transcript for the full transcript.",
+      "violation": false,
+      "findings": []
+    },
+    {
+      "scenario": "partial-eof",
+      "prompts_observed": 1,
+      "provider_events": [
+        "message.updated",
+        "message.part.updated"
+      ],
+      "outcome": "inconsistent",
+      "reported_complete": true,
+      "observed_terminal": false,
+      "structured_completed": false,
+      "assistant_text_present": true,
+      "assistant_text": "synthetic response fragment",
+      "human_summary": "OpenCode delegate `worker` completed with 27 assistant char(s). Session: ses_worker. Use opencode.transcript for the full transcript.",
+      "violation": true,
+      "findings": [
+        "completion_without_target_terminal"
+      ]
+    },
+    {
+      "scenario": "empty-eof",
+      "prompts_observed": 1,
+      "provider_events": [],
+      "outcome": "not-confirmed",
+      "reported_complete": false,
+      "observed_terminal": false,
+      "structured_completed": false,
+      "assistant_text_present": false,
+      "assistant_text": null,
+      "human_summary": "OpenCode delegate `worker` queued. Session: ses_worker. Use opencode.wait or opencode.transcript with target `worker`.",
+      "violation": false,
+      "findings": []
+    },
+    {
+      "scenario": "other-session-idle",
+      "prompts_observed": 1,
+      "provider_events": [
+        "message.updated",
+        "message.part.updated",
+        "session.idle"
+      ],
+      "outcome": "inconsistent",
+      "reported_complete": true,
+      "observed_terminal": false,
+      "structured_completed": false,
+      "assistant_text_present": true,
+      "assistant_text": "synthetic response fragment",
+      "human_summary": "OpenCode delegate `worker` completed with 27 assistant char(s). Session: ses_worker. Use opencode.transcript for the full transcript.",
+      "violation": true,
+      "findings": [
+        "completion_without_target_terminal"
+      ]
+    },
+    {
+      "scenario": "unicode-complete",
+      "prompts_observed": 1,
+      "provider_events": [
+        "message.updated",
+        "message.part.updated",
+        "session.idle"
+      ],
+      "outcome": "acknowledged",
+      "reported_complete": true,
+      "observed_terminal": true,
+      "structured_completed": true,
+      "assistant_text_present": true,
+      "assistant_text": "Ghana \u025b \u0254",
+      "human_summary": "OpenCode delegate `worker` completed with 9 assistant char(s). Session: ses_worker. Use opencode.transcript for the full transcript.",
+      "violation": false,
+      "findings": []
+    },
+    {
+      "scenario": "unicode-split-chunk",
+      "prompts_observed": 1,
+      "provider_events": [
+        "message.updated",
+        "message.part.updated",
+        "session.idle"
+      ],
+      "outcome": "rpc-error",
+      "reported_complete": false,
+      "observed_terminal": true,
+      "rpc_error_code": -32000,
+      "rpc_error_message": "agent error: decode OpenCode SSE bytes: incomplete utf-8 byte sequence from index 271",
+      "violation": true,
+      "findings": [
+        "valid_terminal_stream_rejected"
+      ]
+    }
+  ]
+}

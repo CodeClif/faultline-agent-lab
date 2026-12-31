@@ -13,7 +13,7 @@ The feature branch already includes harness conformance, timeouts, multi-agent w
 - [Issue #29](https://github.com/kubedoll-heavy-industries/agentswarm/issues/29): retry identity and deduplication.
 - [Issue #30](https://github.com/kubedoll-heavy-industries/agentswarm/issues/30): execution-attributed evidence across restart and rebinding.
 
-No defect in AgentSwarm was found or confirmed in this milestone. We did not build it; Rust was not installed in this environment. The maintainer's issue updates report additional work not identifiable on the inspected public branch tips, so do not mistake a missing public implementation for a bug or an available ticket.
+At M0 no defect was confirmed; M1 subsequently built the pinned public main and measured controlled protocol behavior. See [the M1 probe](agentswarm-probe.md). The maintainer's issue updates report additional work not identifiable on the inspected public branch tips, so do not mistake a missing public implementation for a bug or an available ticket.
 
 ## Recommended next step
 Pin the newest reviewable public commit with the relevant implementation. Build and run the existing suite first. Reuse the project's existing fake harness or implement an isolated protocol-compatible fake. Map one single-task scenario across the actual MCP process boundary and record independent side-effect count, immutable execution identity and completion confidence. Check the upstream test/PR overlap again. Keep any new black-box testing capability separable from changes to AgentSwarm itself. Do not open an upstream PR until there is a reproducible improvement that their existing tests don't cover.
