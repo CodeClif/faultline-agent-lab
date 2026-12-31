@@ -1,0 +1,29 @@
+name: Verify Faultline
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test
+        run: python3 -m unittest discover -s tests -v
+      - name: Reproduce committed baseline
+        run: |
+          python3 -m faultline --json /tmp/faultline-report.json
+          cmp docs/baseline-report.json /tmp/faultline-report.json
+      - name: Strict verified fixture gate
+        run: python3 -m faultline --policy keyed-retry --strict

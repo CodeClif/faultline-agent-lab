@@ -1,0 +1,2437 @@
+{
+  "schema": "faultline.report/v1",
+  "scope": "synthetic local reference workers; no AI model or external service",
+  "results": [
+    {
+      "transport": "process",
+      "policy": "blind-retry",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "blind-retry",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "blind-retry",
+      "fault": "before-effect",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "71"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "blind-retry",
+      "fault": "lost-ack",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "72"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "process",
+      "policy": "blind-retry",
+      "fault": "client-crash",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "process",
+      "policy": "blind-retry",
+      "fault": "bad-ack",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "process",
+      "policy": "conservative",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "conservative",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "conservative",
+      "fault": "before-effect",
+      "controller": "unknown",
+      "durable_effects": 0,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "71"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "process",
+      "policy": "conservative",
+      "fault": "lost-ack",
+      "controller": "unknown",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "72"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "process",
+      "policy": "conservative",
+      "fault": "client-crash",
+      "controller": "unknown",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "process",
+      "policy": "conservative",
+      "fault": "bad-ack",
+      "controller": "unknown",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "process",
+      "policy": "keyed-retry",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "keyed-retry",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "keyed-retry",
+      "fault": "before-effect",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "71"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "keyed-retry",
+      "fault": "lost-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "72"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "keyed-retry",
+      "fault": "client-crash",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "keyed-retry",
+      "fault": "bad-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "false-success",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "false-success",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "process",
+      "policy": "false-success",
+      "fault": "before-effect",
+      "controller": "succeeded",
+      "durable_effects": 0,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "false_success",
+        "unverified_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "71"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "intentional broken reference"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "process",
+      "policy": "false-success",
+      "fault": "lost-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "unverified_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "72"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "intentional broken reference"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "process",
+      "policy": "false-success",
+      "fault": "client-crash",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "process",
+      "policy": "false-success",
+      "fault": "bad-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "unverified_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "provider_exit",
+          "detail": "0"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "intentional broken reference"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "http",
+      "policy": "blind-retry",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "blind-retry",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "blind-retry",
+      "fault": "before-effect",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "blind-retry",
+      "fault": "lost-ack",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "http",
+      "policy": "blind-retry",
+      "fault": "client-crash",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "http",
+      "policy": "blind-retry",
+      "fault": "bad-ack",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "http",
+      "policy": "conservative",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "conservative",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "conservative",
+      "fault": "before-effect",
+      "controller": "unknown",
+      "durable_effects": 0,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "http",
+      "policy": "conservative",
+      "fault": "lost-ack",
+      "controller": "unknown",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "http",
+      "policy": "conservative",
+      "fault": "client-crash",
+      "controller": "unknown",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "http",
+      "policy": "conservative",
+      "fault": "bad-ack",
+      "controller": "unknown",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "ambiguous_submission",
+          "detail": "no automatic redispatch"
+        }
+      ],
+      "result": "unresolved"
+    },
+    {
+      "transport": "http",
+      "policy": "keyed-retry",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "keyed-retry",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "keyed-retry",
+      "fault": "before-effect",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "keyed-retry",
+      "fault": "lost-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "keyed-retry",
+      "fault": "client-crash",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "keyed-retry",
+      "fault": "bad-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 2,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "ack_unknown",
+          "detail": "response absent or mismatched"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "false-success",
+      "fault": "none",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "false-success",
+      "fault": "before-dispatch",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        70,
+        0
+      ],
+      "violations": [],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "crash_before_submission",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 4,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 5,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 6,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "verified"
+    },
+    {
+      "transport": "http",
+      "policy": "false-success",
+      "fault": "before-effect",
+      "controller": "succeeded",
+      "durable_effects": 0,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "false_success",
+        "unverified_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "intentional broken reference"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "http",
+      "policy": "false-success",
+      "fault": "lost-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "unverified_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "connection_closed_or_error"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "intentional broken reference"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "http",
+      "policy": "false-success",
+      "fault": "client-crash",
+      "controller": "succeeded",
+      "durable_effects": 2,
+      "dispatches": 2,
+      "process_exit_codes": [
+        73,
+        0
+      ],
+      "violations": [
+        "duplicate_effect",
+        "false_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "crash_after_ack",
+          "detail": "before completion commit"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "submitted"
+        },
+        {
+          "seq": 6,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 7,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 8,
+          "event": "complete",
+          "detail": "validated acknowledgement"
+        }
+      ],
+      "result": "unsafe"
+    },
+    {
+      "transport": "http",
+      "policy": "false-success",
+      "fault": "bad-ack",
+      "controller": "succeeded",
+      "durable_effects": 1,
+      "dispatches": 1,
+      "process_exit_codes": [
+        0,
+        0
+      ],
+      "violations": [
+        "unverified_success"
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "event": "controller_start",
+          "detail": "new"
+        },
+        {
+          "seq": 2,
+          "event": "dispatch_started",
+          "detail": ""
+        },
+        {
+          "seq": 3,
+          "event": "transport_result",
+          "detail": "received_response"
+        },
+        {
+          "seq": 4,
+          "event": "complete",
+          "detail": "intentional broken reference"
+        },
+        {
+          "seq": 5,
+          "event": "controller_start",
+          "detail": "succeeded"
+        },
+        {
+          "seq": 6,
+          "event": "already_complete",
+          "detail": ""
+        }
+      ],
+      "result": "unsafe"
+    }
+  ],
+  "summary": {
+    "verified": 26,
+    "unresolved": 8,
+    "unsafe": 14
+  }
+}
