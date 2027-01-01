@@ -223,16 +223,16 @@ def report(binary,revision):
     return {"schema":"faultline.agentswarm-probe/v1","scope":SCOPE,"source_revision_declared":revision,
             "binary_sha256":digest,"results":rows}
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--binary",type=Path,required=True)
     p.add_argument("--revision",required=True,help="40-character source commit used to build the binary")
     p.add_argument("--json",type=Path)
     p.add_argument("--strict",action="store_true")
-    a=p.parse_args()
+    a=p.parse_args(argv)
     r=report(a.binary,a.revision)
     print(json.dumps(r,indent=2))
-    if a.json: a.json.write_text(json.dumps(r,indent=2)+"\n",encoding="utf-8")
+    if a.json: a.json.write_text(json.dumps(r,indent=2)+"\n",encoding="utf-8",newline="\n")
     # A valid complete control is mandatory; negative case should never report complete.
     return int(a.strict and any(x["violation"] or (x["scenario"] in VALID_COMPLETIONS and x["outcome"]!="acknowledged") for x in r["results"]))
 if __name__=="__main__": raise SystemExit(main())

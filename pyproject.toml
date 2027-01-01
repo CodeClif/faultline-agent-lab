@@ -1,17 +1,23 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "faultline-agent-lab"
-version = "0.1.0"
+version = "0.2.0rc1"
 requires-python = ">=3.11"
 description = "Local crash-test lab for synthetic agent runtime reliability"
 dependencies = []
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+readme = "README.md"
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.urls]
+Repository = "https://github.com/CodeClif/faultline-agent-lab"
+Issues = "https://github.com/CodeClif/faultline-agent-lab/issues"
 
 [project.scripts]
-faultline = "faultline.lab:main"
+faultline = "faultline.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["faultline*"]
