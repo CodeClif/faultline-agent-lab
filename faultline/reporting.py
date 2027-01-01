@@ -20,6 +20,10 @@ EXPLANATIONS = {
     "unverified_success": "The controller reported success without a validated acknowledgement.",
     "acknowledged_without_valid_receipt": "A resumed worker claimed acknowledgement without a matching receipt.",
     "effect_without_approval": "A synthetic effect occurred without approval.",
+    "effect_before_approval": "The external provider received a call or committed an effect before approval.",
+    "reported_success_without_exactly_one_effect": "A resumed worker reported success but the independent ledger did not contain exactly one effect.",
+    "success_without_approval": "A resumed worker reported success without approval.",
+    "unexpected_dispatch_before_crash": "The provider received a call even though the worker was supposed to crash before dispatch.",
     "effect_before_resume": "The external action occurred before checkpoint resume.",
     "completion_without_target_terminal": "The runtime reported completion without a terminal event for the target session.",
     "terminal_stream_not_recognized": "A matching terminal event was emitted but not recognised.",
@@ -37,7 +41,7 @@ def safe(value):
     """Escape Markdown and HTML, including untrusted report table cells."""
     value = str(value)
     value = re.sub(r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", " ", value)
-    return "".join(f"&#{ord(c)};" if c in r'\`*_{}[]()<>#+-.!|&' else c for c in value)
+    return "".join(f"&#{ord(c)};" if c in r'\`*_{}[]()<>#!|&' else c for c in value)
 
 def findings(row, key):
     values = field(row, key, list)
@@ -86,7 +90,11 @@ def normalize(data):
                     raise ValueError("inconsistent verified reference result")
                 observation = f"Durable effects: {effects}; controller: {controller}; dispatches: {field(row, 'dispatches', int)}"
             else:
-                observation = f"Durable effects: {effects}; provider calls: {len(field(row, 'provider_calls', list))}"
+                calls = field(row, "provider_calls", list)
+                expected_effects = 0 if identity[1] in ("pending", "rejected") else 1
+                if status == "verified" and (effects != expected_effects or (expected_effects == 0 and calls)):
+                    raise ValueError("inconsistent verified SDK result")
+                observation = f"Durable effects: {effects}; provider calls: {len(calls)}"
         if identity in identities:
             raise ValueError("duplicate scenario identity")
         identities.add(identity)

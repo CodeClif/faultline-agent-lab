@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from faultline.reporting import normalize, render
+from faultline.reporting import EXPLANATIONS, normalize, render
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "docs/baseline-report.json"
@@ -52,6 +52,19 @@ class ReportTests(unittest.TestCase):
                     data["results"] = []
                 with self.assertRaises(ValueError):
                     normalize(data)
+
+    def test_known_findings_have_plain_language_explanations(self):
+        for path in (BASE, SDK, SWARM):
+            data = load(path)
+            for row in data["results"]:
+                for finding in row.get("violations", row.get("findings", [])):
+                    self.assertIn(finding, EXPLANATIONS)
+
+    def test_verified_sdk_without_expected_effect_is_rejected(self):
+        data = load(SDK)
+        data["results"][2]["durable_effects"] = 0
+        with self.assertRaises(ValueError):
+            normalize(data)
 
     def test_untrusted_text_cannot_create_markup(self):
         data = load(BASE)
