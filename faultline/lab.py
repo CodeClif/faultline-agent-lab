@@ -66,21 +66,21 @@ def report(policies=POLICIES, faults=FAULTS, transports=TRANSPORTS):
             "results":results,"summary":{r:sum(x["result"]==r for x in results)
                        for r in ("verified","unresolved","unsafe")}}
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--policy",choices=POLICIES+("all",),default="all")
     p.add_argument("--fault",choices=FAULTS+("all",),default="all")
     p.add_argument("--transport", choices=TRANSPORTS+("all",), default="all")
     p.add_argument("--json",type=Path,help="write the full machine-readable scenario report")
     p.add_argument("--strict", action="store_true", help="return nonzero if any case is unsafe or unresolved")
-    a=p.parse_args()
+    a=p.parse_args(argv)
     out=report(POLICIES if a.policy=="all" else (a.policy,),FAULTS if a.fault=="all" else (a.fault,),TRANSPORTS if a.transport=="all" else (a.transport,))
     print(f"{'TRANSPORT':<9} {'POLICY':<16} {'FAULT':<17} {'EFFECTS':>7} {'RESULT':<11} STATE")
     for r in out["results"]:
         print(f"{r['transport']:<9} {r['policy']:<16} {r['fault']:<17} {r['durable_effects']:>7} {r['result']:<11} {r['controller']}")
     print("Summary:",out["summary"],"(synthetic fixtures only)")
     if a.json:
-        a.json.write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
+        a.json.write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8",newline="\n")
     return 1 if a.strict and (out["summary"]["unsafe"] or out["summary"]["unresolved"]) else 0
 
 if __name__=="__main__":

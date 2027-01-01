@@ -295,20 +295,20 @@ def report(modes=MODES, scenarios=tuple(SCENARIOS)):
             "results":rows,"summary":{s:sum(r["result"]==s for r in rows) for s in ("verified","unresolved","unsafe")}}
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode",choices=MODES+("all",),default="all")
     p.add_argument("--scenario",choices=tuple(SCENARIOS)+("all",),default="all")
     p.add_argument("--json",type=Path)
     p.add_argument("--strict",action="store_true",help="fail if any selected case is unsafe or unresolved")
-    a = p.parse_args()
+    a = p.parse_args(argv)
     try:
         result=report(MODES if a.mode=="all" else (a.mode,),tuple(SCENARIOS) if a.scenario=="all" else (a.scenario,))
     except PackageNotFoundError:
         p.error("the optional SDK probe requires requirements-agents.txt")
     print(json.dumps(result,indent=2))
     if a.json:
-        a.json.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+        a.json.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8",newline="\n")
     return int(a.strict and (result["summary"]["unsafe"] or result["summary"]["unresolved"]))
 
 

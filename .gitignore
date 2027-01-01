@@ -8,3 +8,8 @@ report.json
 *.db-shm
 
 .venv-agents/
+
+build/
+dist/
+*.egg-info/
+.venv-build/

@@ -1,0 +1,7 @@
+include LICENSE README.md CONTRIBUTING.md SECURITY.md CHANGELOG.md
+include requirements-agents.txt requirements-build.txt
+recursive-include docs *.md *.json *.txt
+recursive-include tests *.py
+recursive-include scripts *.py
+global-exclude *.py[cod]
+prune .github
