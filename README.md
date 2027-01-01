@@ -15,7 +15,7 @@ A controller can also exit before dispatch or after acknowledgement but before s
 
 ## Quick start
 
-Requires Python 3.11+; no runtime dependencies. Tested on Python 3.12/Linux. Windows and macOS have not been run yet.
+The core lab requires Python 3.11+ and has no runtime dependencies. The optional real-runtime checkpoint probe uses a separate pinned Python 3.12 environment.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -47,7 +47,7 @@ The checked-in [baseline evidence](docs/baseline-report.json) records 48 experim
 
 1. **M0 (this milestone):** prove the harness can distinguish duplicate effects, uncertain completion and genuine success. Local and network fixtures, machine-readable report, deliberate negative controls.
 2. **M1 (first adapter):** pin and build public AgentSwarm, run its existing tests, and probe its public MCP contract using only a fake local OpenCode HTTP/SSE provider. See [the reproducible probe](docs/agentswarm-probe.md) and [measured evidence](docs/evidence/agentswarm-public-main.json). This does not test a real AI model or claim to cover the entire runtime.
-3. **M2:** multi-process race scheduling, restart/lease/cancellation boundaries, stable task identity; encode externally observable invariants. Add deterministic failure replay, trace export, and documented coverage. Compare known alternatives before expanding.
+3. **M2 (second real-runtime adapter):** drive the actual OpenAI Agents SDK through approval, persisted checkpoint restore, rejection, sequential and concurrent replay, lost/wrong acknowledgements and abrupt worker exits. [Reproduce the 20-case matrix](docs/openai-agents-checkpoints.md). Test application-level idempotency, not a claim of a framework defect. Durable claims, leases and cancellation remain future work.
 4. **M3:** independent cross-platform verification, contribution/security policy, license review, and reproducible release artifacts. A tagged release will follow review. Any upstream PR should be small, supported by a failing-before/passing-after test, and scoped to the maintainer's design.
 
 See [architecture and limitations](docs/architecture.md) and [plain-language guide](docs/guide.md).

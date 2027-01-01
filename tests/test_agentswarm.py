@@ -75,9 +75,11 @@ class AgentSwarmProbeTests(unittest.TestCase):
                 {"parts":[{"type":"text","text":"Faultline synthetic probe"}]})[0],204)
             frames=[json.loads(x[6:]) for x in r.read().decode().splitlines() if x.startswith("data: ")]
             stream.close()
-            self.assertEqual(frames,scenario_events(scenario))
-            self.assertEqual(provider.prompts,1)
-            self.assertEqual(provider.events_sent,frames)
-            self.assertEqual(provider.protocol_errors,[])
+        # The client can read the completed HTTP chunk before the handler
+        # records its send trace. The server context joins handlers first.
+        self.assertEqual(frames,scenario_events(scenario))
+        self.assertEqual(provider.prompts,1)
+        self.assertEqual(provider.events_sent,frames)
+        self.assertEqual(provider.protocol_errors,[])
 
 if __name__=="__main__": unittest.main()
