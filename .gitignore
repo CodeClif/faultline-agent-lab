@@ -6,3 +6,5 @@ report.json
 *.db-journal
 *.db-wal
 *.db-shm
+
+.venv-agents/

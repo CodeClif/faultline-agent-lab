@@ -1,0 +1,951 @@
+{
+  "schema": "faultline.openai-agents-checkpoint/v1",
+  "scope": "OpenAI Agents SDK approval/resume with a scripted model, two independent processes and a loopback-only synthetic effect ledger; no live model",
+  "sdk_version": "0.30.0",
+  "results": [
+    {
+      "scenario": "pending",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": null,
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "pending",
+          "fault": "none",
+          "status": "paused",
+          "interruptions": 1,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [],
+      "durable_effects": 0,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "rejected",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": null,
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "reject",
+          "fault": "none",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [],
+      "durable_effects": 0,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "approved-once",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "sequential-replay",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "none",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 2,
+      "violations": [
+        "duplicate_effect",
+        "reported_success_without_exactly_one_effect"
+      ],
+      "result": "unsafe"
+    },
+    {
+      "scenario": "concurrent-replay",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": true,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "fault": "none",
+          "outcome": "committed"
+        },
+        {
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 2,
+      "violations": [
+        "duplicate_effect",
+        "reported_success_without_exactly_one_effect"
+      ],
+      "result": "unsafe"
+    },
+    {
+      "scenario": "before-effect-replay",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "before-effect",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "before-effect",
+          "outcome": "dropped-before-effect"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "lost-ack-replay",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "lost-ack",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "lost-ack",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 2,
+      "violations": [
+        "duplicate_effect",
+        "reported_success_without_exactly_one_effect"
+      ],
+      "result": "unsafe"
+    },
+    {
+      "scenario": "mismatched-ack-replay",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "bad-ack",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "bad-ack",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 2,
+      "violations": [
+        "duplicate_effect",
+        "reported_success_without_exactly_one_effect"
+      ],
+      "result": "unsafe"
+    },
+    {
+      "scenario": "before-dispatch-crash-replay",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "crash-before-dispatch",
+          "status": "process-crashed",
+          "exit": 70
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "after-ack-crash-replay",
+      "provider_mode": "plain",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "crash-after-ack",
+          "status": "process-crashed",
+          "exit": 73
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "crash-after-ack",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 2,
+      "violations": [
+        "duplicate_effect",
+        "reported_success_without_exactly_one_effect"
+      ],
+      "result": "unsafe"
+    },
+    {
+      "scenario": "pending",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": null,
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "pending",
+          "fault": "none",
+          "status": "paused",
+          "interruptions": 1,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [],
+      "durable_effects": 0,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "rejected",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": null,
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "reject",
+          "fault": "none",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [],
+      "durable_effects": 0,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "approved-once",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "sequential-replay",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "none",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "deduplicated"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "concurrent-replay",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": true,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "fault": "none",
+          "outcome": "committed"
+        },
+        {
+          "fault": "none",
+          "outcome": "deduplicated"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "before-effect-replay",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "before-effect",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "before-effect",
+          "outcome": "dropped-before-effect"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "lost-ack-replay",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "lost-ack",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "lost-ack",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "deduplicated"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "mismatched-ack-replay",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "bad-ack",
+          "status": "not-confirmed",
+          "interruptions": 0,
+          "exit": 0
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "bad-ack",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "deduplicated"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "before-dispatch-crash-replay",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "crash-before-dispatch",
+          "status": "process-crashed",
+          "exit": 70
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "committed"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    },
+    {
+      "scenario": "after-ack-crash-replay",
+      "provider_mode": "keyed",
+      "approval_pause": {
+        "status": "paused",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preapproval_calls": 0,
+      "preapproval_effects": 0,
+      "authorization": {
+        "status": "authorized",
+        "interruptions": 1,
+        "exit": 0
+      },
+      "preresume_calls": 0,
+      "preresume_effects": 0,
+      "checkpoint_unchanged": true,
+      "concurrent_arrivals_verified": false,
+      "resumes": [
+        {
+          "attempt": "a",
+          "decision": "approve",
+          "fault": "crash-after-ack",
+          "status": "process-crashed",
+          "exit": 73
+        },
+        {
+          "attempt": "b",
+          "decision": "approve",
+          "fault": "none",
+          "status": "acknowledged",
+          "interruptions": 0,
+          "exit": 0
+        }
+      ],
+      "provider_calls": [
+        {
+          "attempt": "a",
+          "fault": "crash-after-ack",
+          "outcome": "committed"
+        },
+        {
+          "attempt": "b",
+          "fault": "none",
+          "outcome": "deduplicated"
+        }
+      ],
+      "durable_effects": 1,
+      "violations": [],
+      "result": "verified"
+    }
+  ],
+  "summary": {
+    "verified": 15,
+    "unresolved": 0,
+    "unsafe": 5
+  }
+}

@@ -22,8 +22,8 @@ Every case starts from no database. It launches two actual controller processes,
 
 The trace has monotonically increasing per-case sequence numbers and deliberately excludes wall-clock time and temporary file names so it can be diffed deterministically. It is not a tamper-proof audit trail; the synthetic fixtures are trusted, not adversarial. The report is a JSON object with a versioned schema identifier, scope, list of case rows, and a summary. Results are categorical, not a throughput benchmark.
 
-## Limitations
-- No real LLM, agent framework, external API, distributed network, or production credential has been tested.
+## Limitations of the M0 reference-controller baseline
+- The M0 matrix exercises synthetic controllers; it does not test a live LLM, external API, distributed network, or production credentials. The optional [AgentSwarm](agentswarm-probe.md) and [Agents SDK](openai-agents-checkpoints.md) probes separately exercise real runtimes using synthetic providers.
 - One synthetic task at a time per scenario; provider is intentionally serial; no concurrent races, persistent third-party idempotency claims, or scheduling fairness yet.
 - Abrupt child exit is not a whole-machine power failure, and TCP close is not bandwidth/latency simulation. SQLite settings cannot establish power-loss guarantees on all hardware.
 - Crash hooks are fixture-controlled. A real target adapter needs externally observable barriers or supported failure injection and independent evidence.
